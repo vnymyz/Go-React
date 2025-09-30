@@ -110,10 +110,54 @@ database.DB.Find(&users)
 
 ### 2. GIN for Golang
 
-Web framework untuk bikin REST API
+- Web framework untuk bikin REST API
 
-Fungsinya: bikin server HTTP dengan cepat dan ringan.
+- Fungsinya: bikin server HTTP dengan cepat dan ringan.
 
-Kita bisa bikin endpoint (route) kayak /api/users untuk diakses dari frontend.
+- Kita bisa bikin endpoint (route) kayak `/api/users` untuk diakses dari frontend.
 
 Contoh:
+
+```go
+r := gin.Default()
+
+r.GET("/users", func(c *gin.Context) {
+  c.JSON(200, gin.H{"message": "Hello Vanya"})
+})
+
+r.Run(":8080")
+```
+
+- GIN itu sebagai jembatan frontend dan backend ya.
+
+- Frontend (React) manggil API ke GIN → GIN proses → ambil data dari DB pakai GORM → balikin hasil ke frontend.
+
+### 3. Axios (React)
+
+- Library HTTP Client di JavaScript
+
+- Fungsinya: dipakai React untuk manggil API backend.
+
+- Misalnya frontend React butuh data user → Axios kirim request ke backend GIN.
+
+```javascript
+import axios from "axios";
+
+axios.get("http://localhost:8080/api/users")
+  .then(response => {
+    console.log(response.data);
+  })
+  .catch(error => {
+    console.error("Error:", error);
+  });
+```
+
+- Jadi Axios itu kayak kurir yang ambil/kirim data dari React ke backend (GIN).
+
+**Hubungannya kayak gini:**
+
+- GORM → ngobrol sama database
+
+- GIN → bikin API biar frontend bisa akses data
+
+- Axios → dipakai frontend React buat ngobrol ke backend
