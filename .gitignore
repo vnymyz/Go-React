@@ -17,6 +17,7 @@
 # =========================
 # Node / React (CRA)
 # =========================
+node_modules
 **/node_modules/
 **/build/
 **/.pnp
